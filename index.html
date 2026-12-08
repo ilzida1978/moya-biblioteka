@@ -4,199 +4,193 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Моя библиотека — коллекция промптов для создания изображений и видео с помощью ИИ.">
-<title>Моя библиотека — AI Prompt Library</title>
+<title>Моя библиотека — AI Prompt</title>
 <style>
-:root {
-  --bg:#0b0b12;
-  --panel:#151522;
-  --card:#191927;
-  --purple:#8758f5;
-  --text:#f7f5ff;
-  --muted:#a5a1b7;
-  --line:#302b42;
-}
 *{box-sizing:border-box}
 body{
-  margin:0;background:var(--bg);color:var(--text);
-  font-family:Arial,sans-serif;line-height:1.55;
+ margin:0;background:#100d20;color:#fff;
+ font-family:Arial,sans-serif;
 }
-button,input{font:inherit}
-button{cursor:pointer}
-.container{width:min(1120px,92%);margin:auto}
 header{
-  border-bottom:1px solid var(--line);
-  background:#10101a;position:sticky;top:0;z-index:10;
+ padding:22px 6%;border-bottom:1px solid #554078;
+ display:flex;justify-content:space-between;
+ align-items:center;flex-wrap:wrap;gap:15px;
+ background:#171127;
 }
-.nav{
-  min-height:72px;display:flex;align-items:center;
-  justify-content:space-between;gap:15px;
+.logo{font-size:21px;font-weight:bold}
+.logo span{color:#d18aff}
+nav a{color:white;text-decoration:none;margin-left:20px}
+.hero{text-align:center;padding:65px 20px 45px}
+.hero small{color:#d69aff}
+.hero h1{font-size:clamp(30px,5vw,48px);margin:18px 0}
+.hero p{color:#c6bbd8;line-height:1.7}
+.hero button,.copy{
+ background:linear-gradient(90deg,#a45cdb,#d17ce8);
+ border:0;border-radius:12px;padding:13px 22px;
+ color:white;font-weight:bold;cursor:pointer;
 }
-.logo{font-size:20px;font-weight:800;letter-spacing:.3px}
-.logo span{color:#a68aff}
-nav{display:flex;gap:22px}
-nav a{color:var(--muted);text-decoration:none;font-size:14px}
-nav a:hover{color:white}
-.hero{
-  padding:75px 0 55px;text-align:center;
-  background:radial-gradient(ellipse at 50% 0%,#39216a 0%,#171329 35%,#0b0b12 75%);
-}
-.label{
-  display:inline-block;padding:7px 13px;border-radius:30px;
-  color:#cbbaff;background:#30234f;border:1px solid #554080;
-  font-size:12px;letter-spacing:1px;
-}
-h1{font-size:clamp(34px,6vw,62px);line-height:1.1;margin:22px 0}
-h1 span{color:#a78bfa}
-.hero p{color:#c1bbd2;max-width:650px;margin:0 auto 25px}
-.primary{
-  border:0;background:linear-gradient(100deg,#7447e8,#a06bff);
-  color:white;padding:13px 22px;border-radius:10px;font-weight:bold;
-}
-.stats{display:flex;justify-content:center;gap:50px;margin-top:38px;flex-wrap:wrap}
-.stat strong{display:block;font-size:25px}
-.stat small{color:var(--muted)}
-section{padding:42px 0}
-.section-title{font-size:28px;margin:0 0 8px}
-.sub{color:var(--muted);margin:0 0 24px}
+.stats{display:flex;justify-content:center;gap:45px;margin-top:30px}
+.stats strong{display:block;font-size:23px}
+.stats span{font-size:12px;color:#c6bbd8}
+main{max-width:1150px;margin:auto;padding:30px 20px 70px}
+h2{font-size:26px}
+.subtitle{color:#bdb1d0}
 .search{
-  width:100%;padding:15px 18px;border-radius:12px;
-  border:1px solid var(--line);background:var(--panel);
-  color:white;outline:none;margin:15px 0 18px;
+ width:100%;padding:15px;border-radius:12px;
+ border:1px solid #765b9a;background:#29203e;
+ color:white;font-size:16px;margin:20px 0;
 }
-.search:focus{border-color:var(--purple)}
 .filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:25px}
-.filter{
-  padding:9px 15px;border:1px solid var(--line);
-  background:var(--panel);color:#c9c4d6;border-radius:30px;
+.filters button{
+ background:#29203e;color:white;border:1px solid #665080;
+ padding:10px 17px;border-radius:25px;cursor:pointer;
 }
-.filter.active,.filter:hover{
-  background:#6540bd;border-color:#9673ed;color:white;
+.filters button.active{background:#bd75e7}
+.cards{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));
+ gap:22px;
 }
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
 .card{
-  background:var(--card);border:1px solid var(--line);
-  border-radius:15px;padding:20px;display:flex;flex-direction:column;
-  min-height:275px;transition:.2s;
+ background:linear-gradient(145deg,#30234c,#211932);
+ border:1px solid #765b9a;border-radius:17px;
+ overflow:hidden;
 }
-.card:hover{transform:translateY(-3px);border-color:#7656bd}
-.card-top{display:flex;justify-content:space-between;align-items:center}
-.tag{font-size:11px;color:#c5b0ff;background:#30234e;padding:5px 9px;border-radius:20px}
-.card h3{margin:18px 0 6px;font-size:19px}
-.card p{color:var(--muted);font-size:14px;margin:0 0 15px}
+.card img{width:100%;height:280px;object-fit:cover;display:block}
+.content{padding:17px}
+.tag{color:#e0a4ff;font-size:12px}
+.card h3{margin:10px 0}
+.desc{color:#c9bdd9;font-size:14px;line-height:1.5}
 .prompt{
-  background:#10101a;border:1px solid #29263a;border-radius:9px;
-  padding:12px;color:#d4cce8;font-size:13px;flex:1;
-  white-space:pre-wrap;overflow-wrap:anywhere;
+ background:#171127;padding:13px;border-radius:10px;
+ font-size:13px;line-height:1.6;margin:14px 0;
+ color:#eee;
 }
-.copy{
-  margin-top:14px;border:1px solid #7454bc;background:#30234e;
-  color:white;border-radius:9px;padding:10px;
-}
-.copy:hover{background:#6540bd}
-.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px}
-footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);text-align:center;font-size:13px}
-@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:540px){
- nav{gap:10px}nav a{font-size:12px}
- .grid{grid-template-columns:1fr}
- .hero{padding:55px 0 40px}
- .stats{gap:25px}
-}
+.translation{font-size:13px;color:#c9bdd9;line-height:1.6}
+.copy{width:100%;margin-top:12px}
+footer{text-align:center;padding:25px;color:#b9aaca;border-top:1px solid #554078}
 </style>
 </head>
 <body>
+
 <header>
- <div class="container nav">
-  <div class="logo">✦ МОЯ <span>БИБЛИОТЕКА</span></div>
-  <nav>
-   <a href="#catalog">Каталог</a>
-   <a href="#about">О проекте</a>
-  </nav>
- </div>
+ <div class="logo">✦ МОЯ <span>БИБЛИОТЕКА</span></div>
+ <nav><a href="#catalog">Каталог</a><a href="#about">О проекте</a></nav>
 </header>
 
-<main>
- <div class="hero">
-  <div class="container">
-   <span class="label">ТВОЯ AI-БИБЛИОТЕКА</span>
-   <h1>Превращай идеи<br>в <span>искусство</span></h1>
-   <p>Готовые промпты для создания невероятных изображений и видео с помощью искусственного интеллекта. Выбирай, копируй и создавай!</p>
-   <button class="primary" onclick="document.querySelector('#catalog').scrollIntoView({behavior:'smooth'})">Открыть библиотеку ↓</button>
-   <div class="stats">
-    <div class="stat"><strong>08</strong><small>Промптов в каталоге</small></div>
-    <div class="stat"><strong>05</strong><small>Направлений</small></div>
-    <div class="stat"><strong>∞</strong><small>Творческих идей</small></div>
-   </div>
-  </div>
+<section class="hero">
+ <small>ТВОЯ AI-БИБЛИОТЕКА</small>
+ <h1>Превращай идеи<br>в искусство</h1>
+ <p>Готовые промпты для создания невероятных изображений<br>
+ и видео с помощью искусственного интеллекта.</p>
+ <button onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})">
+ Открыть библиотеку ↓
+ </button>
+ <div class="stats">
+  <div><strong>04</strong><span>Промпта</span></div>
+  <div><strong>05</strong><span>Направлений</span></div>
+  <div><strong>∞</strong><span>Творческих идей</span></div>
+ </div>
+</section>
+
+<main id="catalog">
+ <h2>Библиотека промптов</h2>
+ <p class="subtitle">Выбирай понравившуюся идею, копируй промпт и создавай!</p>
+
+ <input class="search" id="search" placeholder="⌕ Поиск промптов..." oninput="filterCards()">
+
+ <div class="filters">
+  <button class="active" onclick="setCategory('Все',this)">Все</button>
+  <button onclick="setCategory('Зимние образы',this)">Зимние образы</button>
+  <button onclick="setCategory('Портреты',this)">Портреты</button>
+  <button onclick="setCategory('Пары',this)">Пары</button>
  </div>
 
- <section id="catalog">
-  <div class="container">
-   <h2 class="section-title">Библиотека промптов</h2>
-   <p class="sub">Выбери направление и найди подходящую идею.</p>
-   <input id="search" class="search" placeholder="⌕  Поиск промптов..." oninput="render()">
-   <div class="filters" id="filters"></div>
-   <div class="grid" id="cards"></div>
-  </div>
- </section>
+ <div class="cards" id="cards">
 
- <section id="about">
-  <div class="container">
-   <h2 class="section-title">Твоя творческая лаборатория</h2>
-   <p class="sub">Сохраняй идеи, экспериментируй с нейросетями и создавай собственные шедевры. Библиотека будет постоянно пополняться новыми промптами.</p>
-  </div>
- </section>
+  <article class="card" data-category="Зимние образы" data-title="Зимнее волшебство снег">
+   <img src="images/4168a380-4b18-43f1-9d58-31edb50d4857.png" alt="Зимний портрет">
+   <div class="content">
+    <span class="tag">ЗИМНИЕ ОБРАЗЫ</span>
+    <h3>Зимнее волшебство</h3>
+    <p class="desc">Девушка в белой пушистой шапке подбрасывает снег в зимнем лесу.</p>
+    <div class="prompt">Create a joyful winter portrait of a woman wearing an oversized white faux fur hat and a matching plush coat. She is smiling brightly and looking upward while tossing fresh powdery snow into the air. Sparkling snow particles, snowy pine forest, soft winter sunlight, photorealistic editorial photography, natural skin texture, shallow depth of field. Preserve the exact identity and facial features of the reference woman.</div>
+    <p class="translation">Перевод: Радостный зимний портрет девушки в белой меховой шапке и шубе. Она улыбается, подбрасывая снег в воздух. Снежный лес, солнечный зимний свет, реалистичная фотография. Сохрани внешность женщины с референса.</p>
+    <button class="copy" onclick="copyPrompt(this)">▣ Копировать промпт</button>
+   </div>
+  </article>
+
+  <article class="card" data-category="Портреты" data-title="Хрустальная снежинка шар">
+   <img src="images/7252d28e-ab00-4ef7-9e10-3246c334e7fe.png" alt="Хрустальная снежинка">
+   <div class="content">
+    <span class="tag">ПОРТРЕТЫ</span>
+    <h3>Хрустальная снежинка</h3>
+    <p class="desc">Магический зимний портрет со светящимся снежным шаром.</p>
+    <div class="prompt">A magical close-up winter portrait of a beautiful woman wearing an oversized fluffy white faux fur hat and white knitted mittens. She holds a crystal-clear glowing glass sphere with a detailed luminous snowflake inside. Warm golden-white light illuminates her face from below. Deep navy winter background, gentle falling snow, cinematic lighting, photorealistic, 85mm lens. Preserve the exact facial identity and features of the reference woman.</div>
+    <p class="translation">Перевод: Крупный зимний портрет девушки в белой пушистой шапке и вязаных варежках. Она держит прозрачный светящийся шар со снежинкой внутри. Мягкое золотистое освещение, падающий снег, кинематографическая фотография. Сохрани лицо с референса.</p>
+    <button class="copy" onclick="copyPrompt(this)">▣ Копировать промпт</button>
+   </div>
+  </article>
+
+  <article class="card" data-category="Зимние образы" data-title="Зимняя сказка снежное сердце">
+   <img src="images/ae568837-6eb9-4c19-ab6d-88e93cea173b.png" alt="Зимняя сказка">
+   <div class="content">
+    <span class="tag">ЗИМНИЕ ОБРАЗЫ</span>
+    <h3>Зимняя сказка</h3>
+    <p class="desc">Необычный портрет через сердце, вырезанное в снегу.</p>
+    <div class="prompt">Creative low-angle winter portrait looking up through a natural heart-shaped opening carved in deep white snow. A beautiful woman looks directly down into the camera, wearing an oversized luxurious white faux fur coat. Long hair cascading over the fur. Snow-covered pine trees, soft blue winter sky, delicate natural daylight, crisp snow texture, photorealistic editorial photography, 35mm lens. Preserve the exact face and identity of the reference woman.</div>
+    <p class="translation">Перевод: Необычный зимний портрет снизу вверх через отверстие в форме сердца в снегу. Девушка в роскошной белой меховой шубе смотрит в камеру. Заснеженные сосны, голубое зимнее небо, естественное освещение. Сохрани лицо с референса.</p>
+    <button class="copy" onclick="copyPrompt(this)">▣ Копировать промпт</button>
+   </div>
+  </article>
+
+  <article class="card" data-category="Пары" data-title="Любовь зимой пара сердце">
+   <img src="images/bcd5d73e-bc7a-4066-a04c-416b0ed74a4d.png" alt="Влюбленная пара">
+   <div class="content">
+    <span class="tag">ПАРЫ</span>
+    <h3>Любовь зимой</h3>
+    <p class="desc">Влюблённая пара складывает сердце руками на фоне голубого неба.</p>
+    <div class="prompt">A romantic low-angle POV winter photograph of a loving couple leaning over the camera, smiling joyfully with their heads close together. Their hands meet in the foreground, forming a heart shape with their fingers. The man wears a shiny metallic silver puffer jacket, the woman wears a white puffer jacket. Bright blue sky, soft clouds, snow-covered pine branches, natural daylight, realistic smartphone photography. Preserve the exact facial identity and features of both reference people.</div>
+    <p class="translation">Перевод: Романтическая фотография влюблённой пары с нижнего ракурса. Они улыбаются, соприкасаясь головами, и складывают руками сердце. Мужчина в серебристом пуховике, девушка в белом. Голубое небо и заснеженные сосны. Сохрани внешность обоих людей с референсов.</p>
+    <button class="copy" onclick="copyPrompt(this)">▣ Копировать промпт</button>
+   </div>
+  </article>
+
+ </div>
 </main>
 
-<footer>
- <div class="container">✦ МОЯ БИБЛИОТЕКА · Пространство для творчества с ИИ</div>
+<footer id="about">
+ ✦ МОЯ БИБЛИОТЕКА · Пространство для творчества и AI
 </footer>
 
 <script>
-const prompts=[
- {cat:"Изображения",name:"Премиальный портрет",desc:"Реалистичный портрет с профессиональным светом.",tag:"Популярное",code:"Create an ultra-realistic premium editorial portrait, soft cinematic lighting, natural skin texture, 85mm lens, refined color grading, high detail."},
- {cat:"Изображения",name:"Предметная съёмка",desc:"Рекламная фотография продукта для бренда.",tag:"Бизнес",code:"Create a luxury commercial product photograph, product centered, elegant studio lighting, realistic reflections, premium materials, clean background, professional advertising photography."},
- {cat:"Видео",name:"Кинематографичный ролик",desc:"Эффектное видео с плавным движением камеры.",tag:"Популярное",code:"Create a cinematic 8-second video, slow dolly-in camera movement, atmospheric lighting, realistic physics, smooth motion, professional film color grading."},
- {cat:"Видео",name:"Оживление фотографии",desc:"Превращение фотографии в живую сцену.",tag:"Популярное",code:"Animate this image naturally. Add subtle realistic movements, gentle camera motion, natural facial expressions, preserve the original identity and all important details."},
- {cat:"Портреты",name:"Fashion editorial",desc:"Стильная журнальная фотосессия.",tag:"Тренд",code:"High-fashion editorial photography, sophisticated styling, dramatic studio lighting, luxury magazine aesthetic, detailed textures, elegant composition, photorealistic."},
- {cat:"Дизайн",name:"Фирменный стиль",desc:"Визуальная концепция бренда.",tag:"Бизнес",code:"Create a cohesive visual brand identity presentation with logo concepts, typography, color palette, packaging mockups and brand applications. Premium art direction."},
- {cat:"Изображения",name:"Фантастический мир",desc:"Необычные миры и концепт-арт.",tag:"Творчество",code:"Create an imaginative cinematic fantasy environment, breathtaking scale, intricate environmental details, atmospheric volumetric lighting, rich textures, concept art quality."},
- {cat:"Видео",name:"Реклама продукта",desc:"Короткий рекламный ролик.",tag:"Бизнес",code:"Create a premium product commercial, dynamic product reveal, elegant camera movement, dramatic lighting, macro details, polished cinematic transitions, 4K visual quality."}
-];
-let active="Все";
-const cats=["Все","Изображения","Видео","Портреты","Дизайн"];
+let currentCategory='Все';
 
-function render(){
- document.getElementById("filters").innerHTML=cats.map(c=>
-  `<button class="filter ${active===c?'active':''}" onclick="choose('${c}')">${c}</button>`
- ).join("");
- const q=document.getElementById("search").value.toLowerCase();
- const found=prompts.filter(p=>(active==="Все"||p.cat===active)&&
-  (p.name+" "+p.desc+" "+p.code).toLowerCase().includes(q));
- document.getElementById("cards").innerHTML=found.length?found.map((p,i)=>`
-  <article class="card">
-   <div class="card-top"><span class="tag">${p.cat}</span><span class="tag">${p.tag}</span></div>
-   <h3>${p.name}</h3>
-   <p>${p.desc}</p>
-   <div class="prompt">${p.code}</div>
-   <button class="copy" onclick="copyPrompt(${prompts.indexOf(p)},this)">▣ Копировать промпт</button>
-  </article>`).join(""):'<div class="empty">Ничего не найдено. Попробуй другой запрос.</div>';
+function setCategory(category,button){
+ currentCategory=category;
+ document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));
+ button.classList.add('active');
+ filterCards();
 }
-function choose(c){active=c;render()}
-async function copyPrompt(i,btn){
- try{
-  await navigator.clipboard.writeText(prompts[i].code);
-  btn.textContent="✓ Скопировано!";
- }catch(e){
-  const area=document.createElement("textarea");
-  area.value=prompts[i].code;document.body.appendChild(area);
-  area.select();document.execCommand("copy");area.remove();
-  btn.textContent="✓ Скопировано!";
- }
- setTimeout(()=>btn.textContent="▣ Копировать промпт",1800);
+
+function filterCards(){
+ const search=document.getElementById('search').value.toLowerCase();
+ document.querySelectorAll('.card').forEach(card=>{
+  const matchesCategory=currentCategory==='Все'||card.dataset.category===currentCategory;
+  const matchesSearch=card.dataset.title.toLowerCase().includes(search);
+  card.style.display=matchesCategory&&matchesSearch?'block':'none';
+ });
 }
-render();
+
+function copyPrompt(button){
+ const prompt=button.parentElement.querySelector('.prompt').innerText;
+ navigator.clipboard.writeText(prompt).then(()=>{
+  button.innerText='✓ Скопировано!';
+  setTimeout(()=>button.innerText='▣ Копировать промпт',1800);
+ }).catch(()=>{
+  button.innerText='Не удалось скопировать';
+ });
+}
 </script>
+
 </body>
 </html>
