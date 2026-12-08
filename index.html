@@ -88,7 +88,7 @@ footer{text-align:center;padding:25px;color:#b9aaca;border-top:1px solid #554078
 
 <header>
  <div class="logo">✦ МОЯ <span>БИБЛИОТЕКА</span></div>
- <nav><a href="#catalog">Каталог</a><a href="#short-prompts">67 промптов</a><a href="#about">О проекте</a></nav>
+ <nav><a href="#catalog">Каталог</a><a href="#about">О проекте</a></nav>
 </header>
 
 <section class="hero">
@@ -280,7 +280,7 @@ Timeline (Continuous single unbroken shot, highly fluid real-time animation, str
 
  </div>
 
- <section id="short-prompts" class="short-prompts">
+ <section id="short-prompts" class="short-prompts" style="display:none">
   <div class="short-hero"><span class="tag">ПРАКТИЧЕСКИЙ МИНИ-УРОК</span><h2>67 коротких промптов</h2><p>Короткие текстовые подсказки для создания изображений. Символ / необязателен. Результаты могут различаться; весь набор не тестировался.</p><div class="short-stats"><span>67 команд</span><span>5 категорий</span><span>Копирование в один клик</span></div></div>
   <div class="short-how"><h3>Как пользоваться</h3><ol><li>Загрузите фото или эскиз.</li><li>Скопируйте команду.</li><li>Уточните стиль, формат, число кадров и неизменяемые детали.</li><li>Проверьте результат и исправьте ошибки.</li></ol></div>
   <div class="short-start"><h3>Три стартовые команды</h3><div class="short-grid">
@@ -314,15 +314,18 @@ function setCategory(category,button){
 
 function filterCards(){
  const search=document.getElementById('search').value.toLowerCase();
+ const shortSection=document.getElementById('short-prompts');
+ const showShortPrompts=currentCategory==='Промпты';
+ shortSection.style.display=showShortPrompts?'block':'none';
  let visibleCount=0;
  document.querySelectorAll('.card').forEach(card=>{
-  const matchesCategory=currentCategory==='Все'||card.dataset.category===currentCategory;
+  const matchesCategory=!showShortPrompts&&(currentCategory==='Все'||card.dataset.category===currentCategory);
   const matchesSearch=card.dataset.title.toLowerCase().includes(search);
   const visible=matchesCategory&&matchesSearch;
   card.style.display=visible?'block':'none';
   if(visible) visibleCount++;
  });
- document.getElementById('emptyState').style.display=visibleCount===0?'block':'none';
+ document.getElementById('emptyState').style.display=(!showShortPrompts&&visibleCount===0)?'block':'none';
 }
 
 function filterShort(category,button){
